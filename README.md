@@ -40,7 +40,7 @@ Free apps go to sleep when unused, so the first visit after a quiet spell can ta
 ## Project files
 
 - `app.py` – the website (pages, filters, favourites, styling)
-- `activities.py` – the 175 activities (edit this to change or add activities)
+- `activities.py` – the 195 activities (edit this to change or add activities)
 - `.streamlit/config.toml` – the colour theme
 - `requirements.txt` – needed packages
 
