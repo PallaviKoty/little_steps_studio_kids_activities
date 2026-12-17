@@ -90,6 +90,30 @@ button[data-baseweb="tab"] { min-height: 46px; }
 .print-card ul, .print-card ol { margin: 0.1rem 0 0.2rem; padding-left: 1.3rem; }
 .print-card .bonus { background: #E7F5FF; border-radius: 10px; padding: 0.5rem 0.7rem; margin-top: 0.6rem; }
 .print-card .safety { background: #FFF3BF; border-radius: 10px; padding: 0.5rem 0.7rem; margin-top: 0.5rem; }
+/* Printable Packs storefront */
+.lss-store-header {
+    background: linear-gradient(135deg, #FF6B5B 0%, #FFB347 100%); color: #FFFFFF;
+    border-radius: 16px; padding: 1.2rem; text-align: center; margin-bottom: 1rem;
+}
+.lss-store-header h2 { margin: 0; padding: 0; font-size: 1.45rem; color: #FFFFFF; }
+.lss-store-header p { margin: 0.5rem 0 0; font-size: 1rem; color: #FFFFFF; }
+.lss-product-badge {
+    display: inline-block; background: #2B8A3E; color: #FFFFFF; border-radius: 999px;
+    padding: 0.15rem 0.7rem; font-size: 0.8rem; font-weight: 700;
+}
+.lss-product h3 { margin: 0.3rem 0; padding: 0; font-size: 1.1rem; color: #2D3142; }
+.lss-product p { color: #495057; font-size: 0.92rem; margin: 0 0 0.5rem; }
+.lss-price { font-size: 1.5rem; font-weight: 800; color: #D9480F; margin: 0.2rem 0 0.6rem; }
+.lss-price small { font-size: 0.8rem; font-weight: 600; color: #2B8A3E; }
+.lss-faq {
+    background: #FFF4E6; border: 1px solid #F3D9B8; border-radius: 12px;
+    padding: 0.8rem 1rem; text-align: center; color: #2D3142; margin-top: 0.5rem;
+}
+.lss-callout {
+    background: #FFF9F0; border-left: 4px solid #FFB347; border-radius: 8px;
+    padding: 0.6rem 0.9rem; margin-top: 1.2rem; color: #495057; font-size: 0.92rem;
+}
+
 .print-footer {
     text-align: center; color: #495057; font-size: 0.9rem; padding-top: 0.8rem;
     border-top: 2px solid #F3D9B8; break-inside: avoid; page-break-inside: avoid;
@@ -251,6 +275,12 @@ def show_finder_tab():
         st.caption("✨ This is the only exact match for these choices. "
                    "Try a different filter to see more ideas!")
 
+    st.markdown(
+        '<div class="lss-callout">🖨️ Want all 175 activities as ready-to-print A4 play cards '
+        'for offline playtime? Open the <b>Printable Packs</b> tab above.</div>',
+        unsafe_allow_html=True,
+    )
+
 
 def show_favourites_tab():
     st.header("My Favourites")
@@ -282,6 +312,64 @@ def show_about_tab():
 
 
 SAMPLE_ACTIVITY_NUMBERS = [3, 9, 14, 20, 25]
+
+PRINTABLE_PACKS = [
+    {
+        "title": "Baby & Toddler Play Deck (Ages 0–3)",
+        "description": "75 gentle, safety-checked sensory, bonding, and movement cards for babies and toddlers.",
+        "price": "SGD 7.90",
+        "saving": "",
+        "button": "Get the 0–3 Deck (SGD 7.90)",
+        "url": "https://payhip.com/b/p8BRj",
+    },
+    {
+        "title": "Preschool Play Deck (Ages 3–6)",
+        "description": "100 screen-free, low-prep activity cards covering movement, confidence, "
+                       "problem-solving, independence, and creativity.",
+        "price": "SGD 7.90",
+        "saving": "",
+        "button": "Get the 3–6 Deck (SGD 7.90)",
+        "url": "https://payhip.com/b/2AXzS",
+    },
+    {
+        "title": "Complete Early Years Bundle (Ages 0–6)",
+        "description": "All 175 printable activity cards (0–3 + 3–6 decks together) — "
+                       "best value for growing families and siblings.",
+        "price": "SGD 12.90",
+        "saving": "Save SGD 2.90",
+        "button": "Get the Complete Bundle (SGD 12.90)",
+        "url": "https://payhip.com/b/2KzoX",
+    },
+]
+
+
+def show_packs_tab():
+    st.markdown(
+        '<div class="lss-store-header"><h2>Take Little Steps Studio Offline — '
+        'Printable Play Card Decks</h2>'
+        '<p>Print these A4 card decks at home, cut them out, and keep them in a kitchen drawer '
+        'or diaper bag for instant screen-free play.</p></div>',
+        unsafe_allow_html=True,
+    )
+    columns = st.columns(len(PRINTABLE_PACKS))
+    for column, pack in zip(columns, PRINTABLE_PACKS):
+        with column:
+            with st.container(border=True):
+                st.markdown('<span class="lss-card-marker"></span>', unsafe_allow_html=True)
+                badge = f'<span class="lss-product-badge">{html.escape(pack["saving"])}</span>' if pack["saving"] else ""
+                st.markdown(
+                    f'<div class="lss-product">{badge}<h3>{html.escape(pack["title"])}</h3>'
+                    f'<p>{html.escape(pack["description"])}</p>'
+                    f'<div class="lss-price">{html.escape(pack["price"])}</div></div>',
+                    unsafe_allow_html=True,
+                )
+                st.link_button(pack["button"], pack["url"], use_container_width=True)
+    st.markdown(
+        '<div class="lss-faq">✅ Instant digital PDF download &nbsp;•&nbsp; '
+        '🖨️ Print at home on standard A4 paper &nbsp;•&nbsp; '
+        '🏠 Uses everyday household items</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def printable_card_html(activity):
@@ -341,8 +429,8 @@ def main():
     )
     favourite_count = len(get_favourites())
     favourites_label = f"My Favourites ({favourite_count})" if favourite_count else "My Favourites"
-    finder_tab, favourites_tab, about_tab, sample_tab = st.tabs(
-        ["Activity Finder", favourites_label, "About & Parent Tips", "Free 5-Card Sample"]
+    finder_tab, favourites_tab, about_tab, sample_tab, packs_tab = st.tabs(
+        ["Activity Finder", favourites_label, "About & Parent Tips", "Free 5-Card Sample", "Printable Packs"]
     )
     with finder_tab:
         show_finder_tab()
@@ -352,6 +440,8 @@ def main():
         show_about_tab()
     with sample_tab:
         show_sample_tab()
+    with packs_tab:
+        show_packs_tab()
 
 
 main()
