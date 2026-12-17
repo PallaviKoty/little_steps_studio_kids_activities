@@ -7,7 +7,7 @@ import streamlit as st
 
 from activities import (
     ACTIVITIES,
-    AGE_GROUPS,
+    ALL_AGE_GROUPS,
     ANY_CATEGORY,
     CATEGORIES,
     DURATION_OPTIONS,
@@ -204,7 +204,8 @@ def show_finder_tab():
     st.header("What shall we play today?")
 
     # Radio buttons keep the choices clean (no typing needed)
-    age = st.radio("Child's age", AGE_GROUPS, index=None, horizontal=True)
+    # A dropdown keeps six age bands tidy on small phone screens
+    age = st.selectbox("Child's age", ALL_AGE_GROUPS, index=None, placeholder="Choose an age")
     location = st.radio("Location", LOCATION_OPTIONS, index=None, horizontal=True)
     minutes = st.radio("Available time", DURATION_OPTIONS, index=None, horizontal=True)
     category = st.selectbox("Category", [ANY_CATEGORY] + CATEGORIES)
@@ -266,7 +267,7 @@ def show_favourites_tab():
 def show_about_tab():
     st.header("About Little Steps Studio")
     st.write(
-        "Little Steps Studio helps parents of children aged 3–6 find simple, "
+        "Little Steps Studio helps parents of children aged 0–6 find simple, "
         "screen-free, low-prep play ideas using everyday household items. "
         "No special equipment, no long preparation — just time together."
     )
@@ -317,7 +318,7 @@ def show_sample_tab():
     st.markdown(
         '<div class="print-cover"><h2>Little Steps Studio — Free 5-Card Play Sample</h2>'
         '<p class="tagline">Play, learn and grow together.</p>'
-        '<p class="note">5 simple, screen-free activities for children aged 3–6 '
+        '<p class="note">5 simple, screen-free activities for children aged 0–6 '
         'using everyday household items.</p></div>',
         unsafe_allow_html=True,
     )

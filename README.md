@@ -2,7 +2,7 @@
 
 *Play, learn and grow together.*
 
-A simple, screen-free activity finder for parents of children aged 3–6. Pick an age, location, time and category, and get an easy play idea using everyday household items. Save your favourites during a session.
+A simple, screen-free activity finder for parents of children aged 0–6. Pick an age, location, time and category, and get an easy play idea using everyday household items. Save your favourites during a session.
 
 ## Run it locally
 
@@ -40,7 +40,7 @@ Free apps go to sleep when unused, so the first visit after a quiet spell can ta
 ## Project files
 
 - `app.py` – the website (pages, filters, favourites, styling)
-- `activities.py` – the 30 activities (edit this to change or add activities)
+- `activities.py` – the 175 activities (edit this to change or add activities)
 - `.streamlit/config.toml` – the colour theme
 - `requirements.txt` – needed packages
 
